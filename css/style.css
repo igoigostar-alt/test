@@ -1,0 +1,548 @@
+/* 사이ON WE 우리 화면 공통 스타일
+   수정 안내: 색상은 :root, 화면별 구성은 각 HTML의 section을 수정하세요.
+   이미지 교체 시 .image-frame 안의 img src만 변경하면 비율에 맞춰 자동 배치됩니다. */
+:root {
+    --ink:#4a2110;
+    --muted:#8b604b;
+    --orange:#e98208;
+    --orange-dark:#c96a00;
+    --peach:#fff0e8;
+    --line:#f2c9b5;
+    --soft:#ffdfca;
+    --paper:#fff9f5;
+    --shadow:0 4px 18px rgba(130,66,27,.06);
+    --radius:22px
+}
+* {
+    box-sizing:border-box
+}
+html {
+    scroll-behavior:smooth
+}
+body {
+    margin:0;
+    background:#f8eee9;
+    color:var(--ink);
+    font-family:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.45
+}
+button,input {
+    font:inherit
+}
+button {
+    cursor:pointer
+}
+.app {
+    width:100%;
+    max-width:520px;
+    min-height:100dvh;
+    margin:0 auto;
+    background:linear-gradient(180deg,#fff8f4 0%,#fff5ef 100%);
+    position:relative;
+    padding-bottom:92px;
+    overflow:hidden;
+    box-shadow:0 0 35px rgba(80,40,20,.08)
+}
+.topbar {
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:8px 22px
+}
+.logo {
+    font-size:28px;
+    font-weight:900;
+    letter-spacing:-1.5px
+}
+.logo .bulb {
+    color:var(--orange)
+}
+.top-icon {
+    position:absolute;
+    right:22px;
+    top:18px;
+    font-size:23px
+}
+.back {
+    position:absolute;
+    left:20px;
+    top:14px;
+    font-size:28px;
+    text-decoration:none;
+    color:var(--ink)
+}
+.hero {
+    display:flex;
+    align-items:center;
+    min-height:150px;
+    padding:8px 22px 12px;
+    position:relative
+}
+.hero-copy {
+    z-index:1;
+    flex:1;
+    min-width:45%
+}
+.hero h1 {
+    font-size:clamp(26px,7vw,39px);
+    line-height:1.15;
+    margin:0 0 12px;
+    font-weight:900;
+    letter-spacing:-1.8px
+}
+.hero p {
+    font-size:clamp(14px,3.8vw,19px);
+    margin:0;
+    color:#603a28
+}
+.hero-art {
+    width:58%;
+    height:155px;
+    object-fit:contain;
+    object-position:center;
+    align-self:flex-end;
+    margin-left:-8%;
+}
+.page-title {
+    text-align:center;
+    font-size:30px;
+    font-weight:900;
+    margin:20px 0 8px;
+    letter-spacing:-1px
+}
+.spark {
+    color:#f5bd62;
+    margin:0 10px
+}
+.content {
+    padding:12px 18px 24px
+}
+.panel {
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:15px 16px;
+    margin:14px 0;
+    background:rgba(255,255,255,.32)
+}
+.field-label {
+    font-weight:800;
+    font-size:19px;
+    margin:0 0 10px;
+    display:flex;
+    align-items:center;
+    gap:10px
+}
+.field {
+    border:1px solid #f3c9b4;
+    border-radius:16px;
+    background:#fff0e8;
+    padding:16px 18px;
+    font-size:19px;
+    min-height:58px;
+    width:100%;
+    color:var(--ink)
+}
+.select-field {
+    display:flex;
+    align-items:center;
+    justify-content:space-between
+}
+.btn-primary {
+    border:0;
+    border-radius:18px;
+    background:linear-gradient(180deg,#f29a25,#d66e00);
+    color:#fff;
+    font-size:21px;
+    font-weight:850;
+    padding:17px 18px;
+    width:100%;
+    box-shadow:inset 0 1px rgba(255,255,255,.35);
+    margin:14px 0 2px
+}
+.btn-primary:active {
+    transform:translateY(1px)
+}
+.image-frame {
+    overflow:hidden;
+    border-radius:16px;
+    background:#f5dfcf;
+    aspect-ratio:1/1;
+    flex-shrink:0
+}
+.image-frame img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center
+}
+.image-frame.landscape {
+    aspect-ratio:4/3
+}
+.image-frame.wide {
+    aspect-ratio:16/7
+}
+.image-frame.portrait {
+    aspect-ratio:4/5
+}
+.image-frame.contain img {
+    object-fit:contain
+}
+.bottom-nav {
+    position:fixed;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(100%,520px);
+    height:82px;
+    background:rgba(255,250,247,.97);
+    border-top:1px solid #edcbbb;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    padding:7px 12px 6px;
+    z-index:20;
+    backdrop-filter:blur(12px)
+}
+.nav-item {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    color:#492414;
+    font-size:13px;
+    gap:1px;
+    border-radius:15px
+}
+.nav-item .nav-icon {
+    font-size:24px;
+    line-height:1.1
+}
+.nav-item.active {
+    background:#ffe4c8;
+    font-weight:800;
+    color:#8d4800
+}
+/* 기억 묶음 만들기 */
+.memory-art {
+    width:min(76%,370px);
+    margin:2px auto 18px;
+    display:block;
+    aspect-ratio:1.35/1;
+    object-fit:contain
+}
+.create-content {
+    padding-top:0
+}
+.create-content .panel {
+    padding:15px 16px
+}
+.create-content .btn-primary {
+    margin-top:14px
+}
+/* 묶음 상세 */
+.back-link {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--ink);
+    text-decoration:none;
+    font-size:18px;
+    margin:8px 0 18px
+}
+.bundle-head {
+    display:grid;
+    grid-template-columns:38% 1fr;
+    gap:18px;
+    align-items:center;
+    margin-bottom:20px
+}
+.bundle-head h2 {
+    font-size:29px;
+    line-height:1.2;
+    margin:0 0 10px;
+    font-weight:900
+}
+.bundle-head p {
+    margin:0;
+    color:#704b37;
+    font-size:17px
+}
+.record-card {
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:12px;
+    display:grid;
+    grid-template-columns:34% 1fr;
+    gap:14px;
+    margin:13px 0;
+    background:rgba(255,255,255,.3)
+}
+.record-card h3 {
+    font-size:18px;
+    margin:5px 0 8px
+}
+.record-card .date {
+    font-weight:750;
+    font-size:15px
+}
+.audio {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:#ffeadc;
+    border-radius:13px;
+    padding:9px 11px;
+    font-size:14px
+}
+.play {
+    width:34px;
+    height:34px;
+    border:0;
+    border-radius:50%;
+    background:#ed8b19;
+    color:white;
+    flex-shrink:0
+}
+.wave {
+    margin-left:auto;
+    color:#dcae93;
+    letter-spacing:2px
+}
+.photo-strip {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:5px
+}
+/* 기록 고르기 */
+.bulb-row {
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:5px;
+    padding:10px 22px 16px
+}
+.bulb {
+    font-size:27px;
+    text-align:center;
+    filter:drop-shadow(0 3px 2px rgba(130,70,20,.15))
+}
+.date-select {
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:14px 16px;
+    margin:8px 4px 18px;
+    background:#fff9f5;
+    font-weight:700
+}
+.pick-card {
+    border:1px solid var(--line);
+    border-radius:19px;
+    padding:11px;
+    display:grid;
+    grid-template-columns:32% 1fr 32px;
+    gap:12px;
+    align-items:center;
+    margin:12px 0;
+    background:rgba(255,255,255,.35)
+}
+.pick-card.selected {
+    border:1.5px solid var(--orange)
+}
+.pick-card h3 {
+    margin:0 0 7px;
+    font-size:18px
+}
+.pick-card p {
+    margin:0;
+    color:#79543e;
+    font-size:14px
+}
+.check {
+    width:29px;
+    height:29px;
+    border:2px solid #c8a18e;
+    border-radius:8px;
+    display:grid;
+    place-items:center;
+    color:white
+}
+.selected .check {
+    background:var(--orange);
+    border-color:var(--orange)
+}
+/* 기록 목록 */
+.search {
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:13px 16px;
+    background:#fff9f5;
+    color:#a27c68;
+    margin:0 4px 12px
+}
+.month-label {
+    background:#ffeadc;
+    border-radius:14px;
+    padding:9px 14px;
+    font-size:19px;
+    font-weight:850;
+    margin:12px 4px
+}
+.list-card {
+    display:grid;
+    grid-template-columns:32% 1fr 20px;
+    gap:12px;
+    align-items:center;
+    border:1px solid var(--line);
+    border-radius:19px;
+    padding:10px;
+    margin:11px 0;
+    background:rgba(255,255,255,.3)
+}
+.list-card h3 {
+    font-size:18px;
+    line-height:1.25;
+    margin:0 0 8px
+}
+.list-card p {
+    margin:0;
+    font-size:14px;
+    color:#79543e
+}
+.quote {
+    background:#ffeadc;
+    border-radius:12px;
+    padding:7px 10px;
+    margin-top:7px;
+    font-size:14px
+}
+/* 우리 이야기 상세 */
+.story-hero {
+    padding:0 16px 8px
+}
+.story-banner {
+    width:100%;
+    aspect-ratio:16/5;
+    object-fit:cover;
+    border-radius:20px;
+    display:block
+}
+.success {
+    margin:8px 18px 12px;
+    border:1px solid var(--orange);
+    border-radius:17px;
+    padding:13px;
+    text-align:center;
+    font-size:17px;
+    font-weight:850;
+    background:#fff8f2
+}
+.story-search {
+    margin:10px 18px
+}
+.story-filter {
+    display:flex;
+    justify-content:space-around;
+    gap:5px;
+    padding:8px 20px
+}
+.story-filter span {
+    font-size:29px
+}
+.period {
+    margin:8px 18px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    padding:11px 13px;
+    text-align:center;
+    font-size:14px;
+    background:#fff9f5
+}
+.day-label {
+    background:#ffeadc;
+    border-radius:13px;
+    margin:14px 18px 8px;
+    padding:8px 13px;
+    font-weight:850
+}
+.message-card {
+    margin:8px 18px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:11px;
+    display:grid;
+    grid-template-columns:27% 1fr 18px;
+    gap:10px;
+    align-items:center
+}
+.message-card .image-frame {
+    aspect-ratio:1.2/1
+}
+.message-card h3 {
+    font-size:17px;
+    margin:0 0 6px
+}
+.message-card p {
+    font-size:14px;
+    margin:0;
+    background:#ffeadc;
+    border-radius:12px;
+    padding:7px
+}
+.linked-card {
+    margin:8px 18px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:12px
+}
+.linked-card .audio {
+    margin-top:8px
+}
+.small-avatar {
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    object-fit:cover
+}
+@media(min-width:700px) {
+    body {
+        padding:24px 0
+    }
+    .app {
+        border-radius:28px;
+        min-height:calc(100dvh - 48px)
+    }
+    .bottom-nav {
+        position:absolute;
+        bottom:0;
+        border-radius:0 0 28px 28px
+    }
+}
+@media(max-width:360px) {
+    .hero {
+        padding-left:16px;
+        padding-right:12px
+    }
+    .hero-art {
+        width:55%
+    }
+    .hero h1 {
+        font-size:25px
+    }
+    .content {
+        padding-left:13px;
+        padding-right:13px
+    }
+    .bundle-head h2 {
+        font-size:23px
+    }
+    .record-card {
+        gap:9px;
+        padding:9px
+    }
+    .pick-card h3,.list-card h3 {
+        font-size:16px
+    }
+}
